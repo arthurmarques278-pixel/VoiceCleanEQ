@@ -1,14 +1,15 @@
-cmake_minimum_required(VERSION 3.15)
+cmake_minimum_required(VERSION 3.22)
 project(VoiceCleanEQ VERSION 1.0.0)
 
 set(CMAKE_CXX_STANDARD 17)
-set(CMAKE_OSX_ARCHITECTURES "x86_64;arm64" CACHE STRING "Build architectures for Mac OS X" FORCE)
+set(CMAKE_OSX_ARCHITECTURES "arm64" CACHE STRING "Build architectures for Mac OS X" FORCE)
 
 include(FetchContent)
 FetchContent_Declare(
     JUCE
     GIT_REPOSITORY https://github.com/juce-framework/JUCE.git
-    GIT_TAG 7.0.12
+    GIT_TAG 8.0.4
+    GIT_SHALLOW TRUE
 )
 FetchContent_MakeAvailable(JUCE)
 
@@ -19,12 +20,13 @@ juce_add_plugin(VoiceCleanEQ
     NEEDS_MIDI_OUTPUT FALSE
     IS_MIDI_EFFECT FALSE
     EDITOR_WANTS_KEYBOARD_FOCUS FALSE
-    COPY_PLUGIN_AFTER_BUILD FALSE
     PLUGIN_MANUFACTURER_CODE Tais
     PLUGIN_CODE Vceq
     FORMATS AU VST3
     PRODUCT_NAME "VoiceCleanEQ"
 )
+
+juce_generate_juce_header(VoiceCleanEQ)
 
 target_sources(VoiceCleanEQ PRIVATE
     Source/PluginProcessor.h
