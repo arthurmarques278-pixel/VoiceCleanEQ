@@ -1,0 +1,28 @@
+name: Build macOS Audio Plugin
+
+on:
+  push:
+    branches: [ main, master ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: macos-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Configure CMake
+        run: cmake -B build -DCMAKE_BUILD_TYPE=Release
+
+      - name: Build AU and VST3
+        run: cmake --build build --config Release -j 4
+
+      - name: Upload Plugins
+        uses: actions/upload-artifact@v4
+        with:
+          name: VoiceCleanEQ-macOS
+          path: |
+            build/VoiceCleanEQ_artefacts/Release/AU/VoiceCleanEQ.component
+            build/VoiceCleanEQ_artefacts/Release/VST3/VoiceCleanEQ.vst3
